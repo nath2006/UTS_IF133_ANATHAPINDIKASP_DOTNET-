@@ -1,0 +1,72 @@
+
+# ==============================
+# .NET Build Output
+# ==============================
+bin/
+obj/
+Debug/
+Release/
+artifacts/
+
+# ==============================
+# Visual Studio / VS Code / Rider
+# ==============================
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# ==============================
+# Local Database (SQLite)
+# ==============================
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# ==============================
+# Environment & Secrets
+# ==============================
+.env
+.env.*
+!.env.example
+appsettings.Development.json
+appsettings.Production.json
+appsettings.*.local.json
+secrets.json
+
+# ==============================
+# Logs & Test Results
+# ==============================
+*.log
+logs/
+Logs/
+TestResults/
+coverage/
+coverage-report/
+*.coverage
+*.coveragexml
+
+# ==============================
+# Temporary Files
+# ==============================
+*.tmp
+*.temp
+*.bak
+*.cache
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ==============================
+# NuGet Packages
+# ==============================
+*.nupkg
+*.snupkg
+packages/

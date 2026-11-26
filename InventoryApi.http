@@ -1,0 +1,67 @@
+@baseUrl = http://localhost:5050
+
+### 1. GET semua produk (200)
+GET {{baseUrl}}/api/products
+Accept: application/json
+
+### 2. POST valid (201)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "code": "PRD-001",
+  "name": "Keyboard Mechanical",
+  "price": 750000,
+  "stock": 12,
+  "isActive": true
+}
+
+### 3. GET by ID (ubah 1 sesuai ID hasil POST)
+GET {{baseUrl}}/api/products/1
+Accept: application/json
+
+### 4. PUT (204)
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "code": "PRD-001",
+  "name": "Keyboard Mechanical RGB",
+  "price": 800000,
+  "stock": 10,
+  "isActive": true
+}
+
+### 5. Data tidak valid (400)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "code": "",
+  "name": "",
+  "price": -1,
+  "stock": -2,
+  "isActive": true
+}
+
+### 6. Code duplikat (409)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "code": "prd-001",
+  "name": "Keyboard Lain",
+  "price": 100000,
+  "stock": 1,
+  "isActive": true
+}
+
+### 7. Tidak ditemukan (404)
+GET {{baseUrl}}/api/products/999999
+Accept: application/json
+
+### 8. DELETE (204)
+DELETE {{baseUrl}}/api/products/1
+
+### 9. DELETE lagi (404)
+DELETE {{baseUrl}}/api/products/1
