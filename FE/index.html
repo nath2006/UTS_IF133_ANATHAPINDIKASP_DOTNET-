@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id" ng-app="inventory" ng-strict-di>
+<head>
+  <meta charset="utf-8"><base href="/">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Inventory Barang</title>
+  <link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="absolute size-0" xmlns="http://www.w3.org/2000/svg"><defs>
+ <path id="cube" d="m3 7 9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"/>
+ <path id="layers" d="m2 7 10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/>
+ <path id="warn" d="M12 8v5m0 3v.1 M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0"/>
+ <path id="edit" d="m4 16 12-12a3 3 0 0 1 4 4L8 20l-5 1z M14 6l4 4"/>
+ <path id="trash" d="M3 6h18 M9 6V3h6v3 M5 6l1 15h12l1-15 M10 10v7m4-7v7"/>
+ <path id="eye" d="M2 12q10-17 20 0-10 17-20 0 M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+ <path id="plus" d="M12 5v14M5 12h14"/><path id="close" d="M6 6l12 12M6 18 18 6"/>
+ <path id="check" d="m4 12 5 5L20 6"/><path id="next" d="M5 12h14m-6-6 6 6-6 6"/>
+ <path id="exit" d="M10 4H4v16h6 M9 12h12m-5-5 5 5-5 5"/>
+ <path id="search" d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0 M15 15l6 6"/>
+ <path id="sort" d="M7 4v16m-4-4 4 4 4-4 M17 20V4m-4 4 4-4 4 4"/>
+</defs></svg>
+<script type="text/ng-template" id="login.html">
+ <main class="signin">
+  <aside class="art">
+   <div class="brand"><i><svg viewBox="0 0 24 24"><use href="#layers"/></svg></i>Inventory</div>
+   <div class="hidden md:block"><h2>Ruang stok</h2><p>Pantau persediaan dan perbarui data barang.</p></div>
+   <svg class="drawing" viewBox="0 0 500 340" aria-hidden="true">
+    <defs>
+     <pattern id="floor" width="64" height="36" patternUnits="userSpaceOnUse"><path d="M0 18 32 0 64 18 32 36Z" fill="none" stroke="#477267" stroke-width=".65"/></pattern>
+     <g id="parcel"><path d="M0 36 64 0 128 36 64 72Z" fill="#d1f9d6"/><path d="M0 36 64 72v70L0 106Z" fill="#79caa5"/><path d="M128 36 64 72v70l64-36Z" fill="#349679"/><path d="M25 22 89 58V80L104 72V50L40 14Z" fill="#fff2ba"/><path d="M10 73l39 22v20L10 93Z" fill="#fffef8"/><path d="M16 81l28 16M16 87l17 10" stroke="#305e55" stroke-width="2"/></g>
+     <g id="pallet"><path d="M0 105 185 0l185 105-185 105Z" fill="#b89b6b"/><path d="M0 105v15l185 105v-15Z" fill="#967557"/><path d="M185 210v15l185-105v-15Z" fill="#755a42"/><path d="M9 100l185 105m-150-125 185 105M79 60l185 105M114 40l185 105M149 20l185 105" stroke="#eed2a0" stroke-width="14"/></g>
+    </defs>
+    <rect width="500" height="340" fill="url(#floor)"/><use href="#pallet" x="65" y="100"/><use href="#parcel" x="117" y="100"/><use href="#parcel" x="255" y="100"/><use href="#parcel" x="186" y="139"/><use href="#parcel" x="186" y="63"/>
+   </svg>
+  </aside>
+  <section class="flex items-center justify-center p-6 sm:p-12">
+   <form class="w-full max-w-sm grid gap-5" novalidate ng-submit="vm.enter()">
+    <div><h1>Selamat datang</h1><p class="muted mt-2">Masuk dengan akun admin untuk melanjutkan.</p></div>
+    <label>Username<input required autocomplete="username" name="username" ng-model="vm.username" placeholder="Masukkan username"></label>
+    <div class="relative"><label>Password<input required autocomplete="current-password" name="password" ng-model="vm.password" ng-trim="false" type="{{vm.peek?'text':'password'}}" class="pr-12" placeholder="Masukkan password"></label>
+     <button class="absolute bottom-0 right-0" type="button" ng-click="vm.peek=!vm.peek" aria-label="{{vm.peek?'Sembunyikan password':'Tampilkan password'}}"><svg viewBox="0 0 24 24"><use href="#eye"/></svg></button></div>
+    <button class="primary" ng-disabled="vm.busy">{{vm.busy?'Memeriksa...':'Masuk'}} <svg viewBox="0 0 24 24"><use href="#next"/></svg></button>
+    <div ng-if="vm.error" role="alert" class="warning"><svg viewBox="0 0 24 24"><use href="#warn"/></svg><span>{{vm.error}}</span></div>
+    <p ng-if="vm.notice" role="status" class="text-emerald-800">{{vm.notice}}</p>
+   </form>
+  </section>
+ </main>
+</script>
+<script type="text/ng-template" id="barang.html">
+ <header><div class="wrap flex h-17 items-center gap-5">
+  <div class="brand"><i><svg viewBox="0 0 24 24"><use href="#layers"/></svg></i>Inventory</div>
+  <span class="hidden sm:flex items-center gap-2 self-stretch border-b-2 border-lime-300 px-2 text-sm ml-5"><svg viewBox="0 0 24 24"><use href="#cube"/></svg>Data barang</span>
+  <span class="ml-auto hidden sm:flex items-center gap-2"><b class="avatar">A</b>Admin</span>
+  <button class="max-sm:ml-auto hover:bg-white/10" ng-click="vm.exit()" ng-disabled="vm.busy || vm.loading"><svg viewBox="0 0 24 24"><use href="#exit"/></svg>Keluar</button>
+ </div></header>
+ <main class="wrap pb-12" aria-busy="{{vm.loading || vm.busy}}">
+  <div class="heading"><div><h1>Daftar barang</h1><p class="muted max-sm:hidden mt-1.5">Kelola harga, stok, dan status barang.</p></div>
+   <button class="primary" ng-click="vm.open('add')" ng-disabled="vm.busy || vm.loading"><svg viewBox="0 0 24 24"><use href="#plus"/></svg>Tambah barang</button></div>
+  <section class="stats" aria-label="Ringkasan inventaris">
+   <div class="hero"><i><svg viewBox="0 0 24 24"><use href="#layers"/></svg></i><div>Jenis barang<strong>{{vm.rows.length}}</strong></div></div>
+   <div><i><svg viewBox="0 0 24 24"><use href="#cube"/></svg></i><div>Total stok<strong>{{vm.units}} <small class="max-sm:hidden">unit</small></strong></div></div>
+   <button aria-label="Stok habis" aria-pressed="{{vm.stockFilter}}" ng-click="vm.stockFilter=!vm.stockFilter;vm.filter()">
+    <i><svg viewBox="0 0 24 24"><use href="#warn"/></svg></i><div>Stok habis<strong>{{vm.out}}</strong></div><svg class="ml-auto max-sm:hidden" viewBox="0 0 24 24"><use href="#next"/></svg>
+   </button>
+  </section>
+  <div class="warning mb-4" role="alert" ng-if="vm.error && !vm.inModal"><span>{{vm.error}}</span><button ng-click="vm.load()">Muat ulang</button></div>
+  <section class="surface" aria-label="Daftar barang">
+   <div class="flex flex-wrap gap-3 items-center p-4">
+    <div class="relative w-full sm:w-80"><span class="absolute top-3 left-3 text-slate-500"><svg viewBox="0 0 24 24"><use href="#search"/></svg></span><input class="pl-10 mt-0" ng-model="vm.query" ng-change="vm.filter()" aria-label="Cari barang" type="search" placeholder="Cari nama atau kode"></div>
+    <span ng-if="vm.stockFilter" class="chip">Stok habis</span>
+    <select class="sm:ml-auto" ng-model="vm.status" ng-change="vm.filter()" aria-label="Status barang"><option value="">Semua status</option><option value="true">Aktif</option><option value="false">Nonaktif</option></select>
+    <button class="text-emerald-800" ng-if="vm.stockFilter || vm.query || vm.status" ng-click="vm.reset()">Reset filter</button>
+   </div>
+   <p ng-if="vm.loading && !vm.rows.length" class="empty" role="status">Memuat data barang...</p>
+   <div ng-if="!vm.loading && !vm.count && !vm.failed" class="empty">
+    <i><svg viewBox="0 0 24 24"><use href="#cube"/></svg></i><h2>{{vm.rows.length?'Barang tidak ditemukan':'Belum ada barang'}}</h2>
+    <p class="muted">{{vm.rows.length?'Ubah pencarian atau reset filter.':'Klik Tambah barang untuk mencatat stok pertama.'}}</p>
+   </div>
+   <table ng-if="vm.count">
+    <thead class="max-sm:sr-only"><tr><th>Nama barang</th><th>Harga satuan</th><th aria-sort="{{vm.sort===1?'ascending':vm.sort===-1?'descending':'none'}}"><button class="p-0 min-h-0" ng-click="vm.sort=vm.sort===1?-1:1;vm.filter()">Stok <svg viewBox="0 0 24 24"><use href="#sort"/></svg></button></th><th>Status</th><th class="text-right">Aksi</th></tr></thead>
+    <tbody><tr ng-repeat="p in vm.visible track by p.id" class="item">
+     <td><div class="flex gap-3 items-center"><i><svg viewBox="0 0 24 24"><use href="#cube"/></svg></i><div class="break-all"><b>{{p.name}}</b><small>{{p.code}}</small></div></div></td>
+     <td class="max-sm:text-right">{{vm.currency(p.price)}}</td>
+     <td><span class="sm:hidden muted">Stok: </span><b ng-class="{'text-amber-800':!p.stock}">{{p.stock}}</b><span class="ml-1 text-xs text-amber-800" ng-if="!p.stock">Habis</span></td>
+     <td class="max-sm:text-right"><span class="badge" ng-class="{active:p.isActive}">{{p.isActive?'Aktif':'Nonaktif'}}</span></td>
+     <td class="text-right max-sm:col-span-2"><div class="inline-flex gap-1">
+      <button title="Detail" aria-label="Detail" ng-click="vm.open('detail',p)"><svg viewBox="0 0 24 24"><use href="#eye"/></svg></button>
+      <button class="text-emerald-800" aria-label="Edit" ng-click="vm.open('edit',p)"><svg viewBox="0 0 24 24"><use href="#edit"/></svg><span>Edit</span></button>
+      <button class="remove" aria-label="Hapus" title="Hapus" ng-click="vm.open('remove',p)"><svg viewBox="0 0 24 24"><use href="#trash"/></svg><span>Hapus</span></button>
+     </div></td>
+    </tr></tbody>
+   </table>
+   <footer ng-if="vm.count"><span>{{(vm.page-1)*vm.size+1}} &ndash; {{(vm.page-1)*vm.size+vm.visible.length}} dari {{vm.count}} barang</span><div class="flex gap-2" ng-if="vm.count>vm.size">
+    <button class="secondary" ng-click="vm.filter(vm.page-1)" ng-disabled="vm.page===1">Sebelumnya</button><button class="secondary" ng-click="vm.filter(vm.page+1)" ng-disabled="vm.page*vm.size>=vm.count">Berikutnya</button>
+   </div></footer>
+  </section>
+ </main>
+ <div ng-if="vm.toast" role="status" class="toast"><svg class="text-lime-300" viewBox="0 0 24 24"><use href="#check"/></svg><span>{{vm.toast}}</span><button aria-label="Tutup notifikasi" ng-click="vm.toast='' "><svg viewBox="0 0 24 24"><use href="#close"/></svg></button></div>
+ <dialog id="editor" aria-labelledby="title">
+  <form ng-submit="vm.save()" novalidate>
+   <div class="flex items-center gap-3"><i ng-class="{danger:vm.mode==='remove'}"><svg viewBox="0 0 24 24"><use href="#cube"/></svg></i>
+    <h2 id="title">{{vm.mode==='add'?'Tambah barang':vm.mode==='edit'?'Edit barang':vm.mode==='detail'?'Detail barang':'Hapus barang?'}}</h2>
+   </div>
+   <div class="grid gap-4" ng-if="vm.mode==='add'||vm.mode==='edit'">
+    <label>Kode barang<input autofocus ng-disabled="vm.busy" name="code" placeholder="Contoh: MS-01" ng-model="vm.item.code" ng-change="vm.changed('code')" ng-attr-aria-invalid="{{!!vm.errors.code}}" aria-describedby="code-error"><small id="code-error">{{vm.errors.code}}</small></label>
+    <label>Nama barang<input ng-disabled="vm.busy" name="name" placeholder="Contoh: Mouse Wireless" ng-model="vm.item.name" ng-change="vm.changed('name')" ng-attr-aria-invalid="{{!!vm.errors.name}}" aria-describedby="name-error"><small id="name-error">{{vm.errors.name}}</small></label>
+    <div class="grid grid-cols-[1.6fr_1fr] gap-4">
+     <label>Harga satuan (Rp)<input type="number" step="any" ng-disabled="vm.busy" name="price" ng-model="vm.item.price" ng-change="vm.changed('price')" ng-attr-aria-invalid="{{!!vm.errors.price}}" aria-describedby="price-error"><small id="price-error">{{vm.errors.price}}</small></label>
+     <label>Stok<input type="number" step="any" ng-disabled="vm.busy" name="stock" ng-model="vm.item.stock" ng-change="vm.changed('stock')" ng-attr-aria-invalid="{{!!vm.errors.stock}}" aria-describedby="stock-error"><small id="stock-error">{{vm.errors.stock}}</small></label>
+    </div>
+    <label class="flex items-center gap-2"><input type="checkbox" ng-model="vm.item.isActive" ng-disabled="vm.busy">Barang aktif</label>
+   </div>
+   <dl ng-if="vm.mode==='detail'">
+    <dt>ID barang</dt><dd>{{vm.item.id}}</dd><dt>Kode</dt><dd>{{vm.item.code}}</dd><dt>Nama</dt><dd>{{vm.item.name}}</dd><dt>Harga satuan</dt><dd>{{vm.currency(vm.item.price)}}</dd><dt>Stok</dt><dd>{{vm.item.stock}} unit</dd><dt>Status</dt><dd>{{vm.item.isActive?'Aktif':'Nonaktif'}}</dd>
+   </dl>
+   <p ng-if="vm.mode==='remove'">Data <b>{{vm.item.name}} ({{vm.item.code}})</b> dan sisa stok {{vm.item.stock}} unit akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.</p>
+   <div ng-if="vm.error" class="warning" role="alert"><svg viewBox="0 0 24 24"><use href="#warn"/></svg><span>{{vm.error}}</span></div>
+   <div class="actions"><button class="secondary" type="button" ng-disabled="vm.busy" ng-click="vm.cancel()">{{vm.mode==='detail'?'Tutup':'Batal'}}</button>
+    <button class="primary" ng-if="vm.mode!=='detail'" ng-class="{'bg-red-700 hover:bg-red-800':vm.mode==='remove'}" ng-disabled="vm.busy">{{vm.busy?'Memproses...':vm.mode==='remove'?'Ya, hapus':vm.mode==='edit'?'Simpan perubahan':'Simpan'}}</button></div>
+  </form>
+ </dialog>
+</script>
+<div ng-view></div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && esbuild app.ts index.html Geist.ttf --bundle --minify --outdir=../wwwroot --loader:.html=copy --loader:.ttf=copy && tailwindcss -i style.css -o ../wwwroot/style.css --minify"
+  },
+  "dependencies": {
+    "angular": "^1.8.3",
+    "angular-route": "^1.8.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/angular": "^1.8.10",
+    "@types/angular-route": "^1.7.6",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

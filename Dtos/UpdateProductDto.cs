@@ -15,6 +15,7 @@ public sealed class UpdateProductDto
     [Range(typeof(decimal), "0.01", "999999999.99",
         ParseLimitsInInvariantCulture = true,
         ErrorMessage = "Price harus lebih besar dari 0.")]
+    [PriceScale]
     public decimal Price { get; set; }
 
     [Range(0, int.MaxValue, ErrorMessage = "Stock tidak boleh negatif.")]

@@ -70,3 +70,6 @@ Thumbs.db
 *.nupkg
 *.snupkg
 packages/
+FE/node_modules/
+wwwroot/
+test/results/

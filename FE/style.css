@@ -1,0 +1,76 @@
+@import "tailwindcss";
+@font-face{font-family:Geist;src:url('/Geist.ttf') format('truetype');font-weight:100 900;font-display:swap}
+@theme{--color-ink:#172f29;--color-leaf:#076851;--color-line:#dce5e1;--color-muted:#536862;--color-night:#103b33;--color-mint:#c6f9c3;}
+@layer base {
+ body {font-family:Geist,sans-serif; @apply text-ink text-sm tabular-nums min-h-dvh; background:linear-gradient(143deg,#e9f4ee,transparent 45%) no-repeat,#f5f8f7}
+ header {@apply bg-night text-white;}
+ h1 {@apply text-[25px] sm:text-[34px] font-semibold tracking-[-.045em] leading-tight;}
+ h2 {@apply text-xl font-semibold tracking-tight;}
+ label,b {@apply font-semibold;}
+ button {@apply inline-flex items-center justify-center gap-2 text-sm font-medium min-h-11 px-3 cursor-pointer rounded-lg transition-colors disabled:cursor-not-allowed disabled:opacity-50;}
+ svg[viewBox="0 0 24 24"] {width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linejoin:round;stroke-linecap:round;flex:none}
+ i {@apply not-italic size-10 rounded-xl bg-[#ecf5f1] text-leaf grid place-items-center shrink-0;}
+ :focus-visible {@apply outline-2 outline-offset-2 outline-emerald-600;}
+ input:not([type=checkbox]),select {@apply block h-11 px-3 bg-white font-normal border border-[#ccd9d4] shadow-xs rounded-[10px] placeholder:text-[#697f78];}
+ input:not([type=checkbox]) {@apply w-full mt-1.5;}
+ input[type=checkbox] {@apply size-4 accent-leaf;}
+ input[aria-invalid=true]:not([type=checkbox]) {@apply border-red-500 bg-red-50/30;}
+ label small:not(:empty) {@apply block text-red-700 mt-1 font-normal text-xs;}
+ dialog {@apply m-auto text-ink bg-white rounded-2xl shadow-2xl w-[min(94vw,466px)] max-h-[94dvh] backdrop:bg-[#092a24]/45 backdrop:backdrop-blur-[3px] wrap-anywhere;}
+ dialog form {@apply grid gap-4 p-6;}
+ dl {@apply grid grid-cols-[1fr_2fr] gap-3;}
+ dt {@apply text-muted;}
+ dd {@apply text-right font-semibold;}
+ table {@apply w-full text-left;}
+ tr {@apply border-t border-line;}
+ th {@apply px-5 py-3 bg-[#f4f8f6] text-muted text-[13px] font-medium;}
+ td {@apply px-4 py-2 sm:px-5 sm:py-3;}
+ td small {@apply block mt-0.5 text-muted font-['Cascadia_Mono',monospace] text-xs;}
+ footer {@apply flex flex-wrap gap-2 items-center justify-between py-3 px-5 border-t border-line text-muted text-xs;}
+}
+@layer components {
+ .brand {@apply flex items-center gap-2.5 text-[22px] font-semibold tracking-[-.04em];}
+ .brand i {@apply size-9 rounded-[11px] bg-mint text-night;}
+ .brand i svg {@apply size-[23px];}
+ .wrap {@apply mx-auto max-w-[1210px] px-4 sm:px-8;}
+ .muted {@apply text-muted font-normal;}
+ .heading {@apply flex items-center gap-2 justify-between my-6 sm:my-8;}
+ .avatar {@apply size-8 rounded-full bg-white/10 text-white grid place-items-center border border-white/25;}
+ .signin {@apply min-h-dvh grid items-stretch md:min-h-[590px] md:grid-cols-2 bg-white rounded-3xl overflow-hidden shadow-[0_20px_80px_#194b391f,0_0_0_1px_#1435220d];}
+ .art {@apply text-white px-7 py-6 md:p-10 flex flex-col justify-start gap-9 relative overflow-hidden; background:radial-gradient(ellipse at bottom right,#256854,transparent 75%),#0e392f;}
+ .art h2 {@apply text-[36px] tracking-[-.04em];}
+ .art p {@apply mt-1 text-emerald-50/85;}
+ .drawing {@apply absolute hidden md:block w-full left-0 bottom-1;}
+ .surface,.stats>* {@apply bg-white rounded-2xl shadow-[0_0_0_1px_#13372212,0_2px_5px_#173f3107];}
+ .surface {@apply overflow-hidden;}
+ .stats {@apply grid grid-cols-3 gap-2 sm:gap-5 mb-6;}
+ .stats>* {@apply flex flex-col sm:flex-row items-start sm:items-center text-left justify-start gap-2 sm:gap-4 p-3 sm:px-6 sm:py-5 font-medium text-muted text-xs sm:text-sm;}
+ .stats strong {@apply block text-ink text-[24px] sm:text-[31px] leading-tight mt-1 font-semibold tracking-tight;}
+ .stats small {@apply text-sm font-normal text-muted;}
+ .stats i {@apply size-8 sm:size-12;}
+ .stats i svg {@apply sm:size-6;}
+ .stats .hero {@apply text-emerald-50 bg-night; background-image:repeating-radial-gradient(circle at 109% 145%,transparent 0 15px,#ffffff12 16px,transparent 17px)}
+ .hero strong {@apply text-white;}
+ .hero i {@apply bg-white/10 text-mint;}
+ .stats button i,.chip {@apply bg-amber-50 text-amber-900;}
+ .stats button:hover,.stats button[aria-pressed=true] {@apply bg-amber-50 ring-1 ring-amber-500;}
+ .primary {@apply bg-leaf text-white font-semibold px-4 sm:px-5 hover:bg-[#084d3e] shadow-sm;}
+ .secondary {@apply border border-line hover:bg-stone-100;}
+ .item {@apply hover:bg-teal-50/30 max-sm:grid max-sm:grid-cols-2 max-sm:items-center max-sm:py-2;}
+ .item button {@apply hover:bg-emerald-50 min-h-10;}
+ .item .remove {@apply text-[#b43935] hover:bg-red-50;}
+ .badge,.chip {@apply inline-flex gap-1.5 items-center rounded-full px-2.5 py-1 text-xs font-medium;}
+ .badge {@apply bg-stone-100 text-stone-600 before:rounded-full before:bg-current before:size-1.5;}
+ .badge.active {@apply text-emerald-800 bg-emerald-50;}
+ .empty {@apply flex flex-col gap-2 items-center text-center border-t border-line p-12;}
+ .empty i {@apply size-14 mb-2;}
+ .empty i svg {@apply size-7;}
+ .danger,.warning {@apply bg-red-50 text-red-800;}
+ .warning {@apply flex gap-2 items-center p-3 ring-1 ring-red-100 rounded-xl;}
+ .actions {@apply border-t border-line flex justify-end gap-2 pt-5 mt-1;}
+ .toast {@apply fixed bottom-5 left-1/2 -translate-x-1/2 bg-ink text-white flex items-center gap-2 rounded-xl shadow-lg px-4 py-1.5 wrap-anywhere w-max max-w-[94vw];}
+}
+@media(min-width:768px){body:has(.signin){display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at top,#d0eae1,transparent 73%),#f5f8f7}.signin{width:min(95vw,1040px)}}
+@media(max-width:767px){.signin{grid-template-rows:auto 1fr;border-radius:0}.item button{padding-inline:7px}}
+@media(max-width:639px){.item i{display:none}tbody,table{display:block}.primary{font-size:13px;padding-inline:12px}.stats>*{padding:12px 8px}.item button{min-height:44px;padding-inline:12px}.heading h1{font-size:22px}}
+@media(prefers-reduced-motion:no-preference){.signin,dialog[open],.toast{animation:rise .18s ease-out}@keyframes rise{from{opacity:0;transform:translateY(7px)}}}

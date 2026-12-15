@@ -13,13 +13,13 @@ public sealed class InventoryDbContext(DbContextOptions<InventoryDbContext> opti
         modelBuilder.Entity<Product>(entity =>
         {
             entity.ToTable("Products", table =>
-                table.HasCheckConstraint("CK_Products_Stock_NonNegative", "\"Stock\" >= 0"));
+                table.HasCheckConstraint("CK_Products_Stock_NonNegative", "`Stock` >= 0"));
 
             entity.HasKey(product => product.Id);
             entity.Property(product => product.Code)
                 .IsRequired()
                 .HasMaxLength(20)
-                .UseCollation("NOCASE");
+                .UseCollation("utf8mb4_0900_as_ci");
             entity.HasIndex(product => product.Code).IsUnique();
 
             entity.Property(product => product.Name)

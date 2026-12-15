@@ -1,10 +1,18 @@
-@baseUrl = http://localhost:5050
+@baseUrl = http://localhost:5126
+@id = {{create.response.body.$.id}}
+
+### Login (204), gunakan cookie jar dan environment variable lokal
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{"username":"admin","password":"{{$processEnv INVENTORY_PASSWORD}}"}
 
 ### 1. GET semua produk (200)
 GET {{baseUrl}}/api/products
 Accept: application/json
 
-### 2. POST valid (201)
+### 2. POST valid (201) - hanya gunakan database review
+# @name create
 POST {{baseUrl}}/api/products
 Content-Type: application/json
 
@@ -16,12 +24,12 @@ Content-Type: application/json
   "isActive": true
 }
 
-### 3. GET by ID (ubah 1 sesuai ID hasil POST)
-GET {{baseUrl}}/api/products/1
+### 3. GET by ID (id dari hasil POST)
+GET {{baseUrl}}/api/products/{{id}}
 Accept: application/json
 
 ### 4. PUT (204)
-PUT {{baseUrl}}/api/products/1
+PUT {{baseUrl}}/api/products/{{id}}
 Content-Type: application/json
 
 {
@@ -61,7 +69,10 @@ GET {{baseUrl}}/api/products/999999
 Accept: application/json
 
 ### 8. DELETE (204)
-DELETE {{baseUrl}}/api/products/1
+DELETE {{baseUrl}}/api/products/{{id}}
 
 ### 9. DELETE lagi (404)
-DELETE {{baseUrl}}/api/products/1
+DELETE {{baseUrl}}/api/products/{{id}}
+
+### Logout (204)
+POST {{baseUrl}}/api/logout

@@ -2,7 +2,7 @@ using InventoryApi.Data;
 using InventoryApi.Dtos;
 using InventoryApi.Models;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.Sqlite;
+using MySql.Data.MySqlClient;
 using Microsoft.EntityFrameworkCore;
 
 namespace InventoryApi.Controllers;
@@ -146,6 +146,5 @@ public sealed class ProductsController(InventoryDbContext db) : ControllerBase
     private static string NormalizeCode(string code) => code.Trim().ToUpperInvariant();
 
     private static bool IsUniqueConstraintViolation(DbUpdateException exception) =>
-        exception.InnerException is SqliteException sqliteException &&
-        sqliteException.SqliteExtendedErrorCode == 2067;
+        exception.InnerException is MySqlException { Number: 1062 };
 }
